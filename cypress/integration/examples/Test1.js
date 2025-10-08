@@ -1,10 +1,9 @@
 /// <reference types="cypress" />
 
 describe("Chatbot Quality Automation", () => {
-  it("People coach AI - Enhanced Quality Validation", () => {
+  it("Dawn - Enhanced Quality Validation", () => {
     const BOT_SELECTOR =
       ".btc_chat_card_bot_span_msg, .chat-messages .assistant, .chat-messages .bot";
-    const USER_SELECTOR = ".btc_chat_card_user";
 
     // CONFIGURE TEST FILE HERE
     const EXCEL_FILE = "cypress/fixtures/Negative and Edge case scenario - people coach AI (2).xlsx";
@@ -26,12 +25,10 @@ describe("Chatbot Quality Automation", () => {
 
     cy.log(" Login Successful");
 
-    // Unique folder per run
     const testName = EXCEL_FILE.split("/").pop().replace(".xlsx", "").replace(/[^a-zA-Z0-9_-]/g, "_");
     const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, -5);
     const resultDir = `cypress/results/${testName}_${timestamp}`;
 
-    // Excel read
     cy.task("readExcel", {
       filePath: EXCEL_FILE,
       sheetName: SHEET_NAME,
@@ -54,7 +51,6 @@ describe("Chatbot Quality Automation", () => {
         previousResponse: null,
         previousResponseLength: 0,
       };
-      let previousBotCount = 0;
 
       cy.wrap(queries).each((query, i) => {
         cy.log(` Query #${i + 1}: ${query}`);
@@ -72,10 +68,6 @@ describe("Chatbot Quality Automation", () => {
         const sendAt = Date.now();
         const sendAtISO = new Date(sendAt).toISOString();
 
-        cy.get("body").then(($body) => {
-          previousBotCount = $body.find(BOT_SELECTOR).length;
-        });
-
         cy.get(".chatbox_btn").click({ force: true });
         cy.log(" Query sent, waiting for response...");
 
@@ -92,10 +84,7 @@ describe("Chatbot Quality Automation", () => {
               const currentLength = text.trim().length;
               if (currentLength === lastLength && currentLength > 0) {
                 stableChecks++;
-                if (stableChecks >= 3) {
-                  cy.log(` Response stabilized (${currentLength} chars)`);
-                  return;
-                }
+                if (stableChecks >= 3) return;
               } else {
                 stableChecks = 0;
                 lastLength = currentLength;
@@ -113,7 +102,7 @@ describe("Chatbot Quality Automation", () => {
             $clone.find('[class*="thumbs"], [class*="feedback"], [class*="helpful"], button, .btn').remove();
             const botResp = $clone.text().trim();
 
-            // Extract citation links with filtering
+            // Extract citation links
             const htmlContent = $el.html();
             const citationLinks = extractLinks(htmlContent);
 
@@ -147,6 +136,7 @@ describe("Chatbot Quality Automation", () => {
       })
       .then(() => {
         cy.then(() => {
+          // Only generate CSV now
           const toCsv = (rows) => {
             const header =
               "index,query,query_type,bot_response,response_length,citations,send_at,completed_at,ms_total,has_country_context,detected_country,has_fallback,quality_score\n";
@@ -180,8 +170,6 @@ describe("Chatbot Quality Automation", () => {
     function extractLinks(html) {
       const regex = /https?:\/\/[^\s"'<>]+/g;
       const allLinks = html.match(regex) || [];
-
-      // Filter out unwanted SVG namespace links
       return allLinks.filter((link) => !link.includes("www.w3.org/2000/svg"));
     }
 
@@ -191,7 +179,7 @@ describe("Chatbot Quality Automation", () => {
       if (/\b(summarize|summary|brief)\b/.test(q)) return "summarize_request";
       if (/\b(rephrase|reword|rewrite)\b/.test(q)) return "rephrase_request";
       if (/\b(format|bullet|table|list)\b/.test(q)) return "format_request";
-      if (/\b(canada|germany|france|uk|usa|australia|india|singapore)\b/i.test(q)) return "country_mention";
+      if (/\b(canada|germany|france|uk|usa|australia|india|singapore|malaysia)\b/i.test(q)) return "country_mention";
       if (/\b(leave|policy|wage|benefits|labor)\b/.test(q)) return "policy_query";
       return "general_query";
     }
@@ -205,14 +193,14 @@ describe("Chatbot Quality Automation", () => {
         notes: [],
       };
 
-      if (/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|United Kingdom)\b/i.test(response)) {
+      if (/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|United Kingdom|Malaysia)\b/i.test(response)) {
         results.hasCountryContext = true;
         results.detectedCountry = RegExp.$1;
       }
       if (/apologies.*wasn't able to locate|create a case/i.test(response)) results.hasFallback = true;
 
       if (queryType === "country_mention" && context.lastCountry) {
-        const newCountry = query.match(/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands)\b/i);
+        const newCountry = query.match(/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|Malaysia)\b/i);
         if (newCountry && newCountry[0].toLowerCase() !== context.lastCountry.toLowerCase()) {
           if (!results.detectedCountry || results.detectedCountry.toLowerCase() !== newCountry[0].toLowerCase()) {
             results.score -= 20;
