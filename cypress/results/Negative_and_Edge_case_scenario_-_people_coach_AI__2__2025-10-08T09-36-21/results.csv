@@ -1,0 +1,108 @@
+index,query,query_type,bot_response,response_length,citations,send_at,completed_at,ms_total,has_country_context,detected_country,has_fallback,quality_score
+1,"What’s the leave policy?","policy_query","Hi there! What can I help you with?",35,"",2025-10-08T09:36:39.505Z,2025-10-08T09:36:43.214Z,3709,false,"",false,100
+2,"I meant sick leave","policy_query","The leave policy in Germany includes several types of leave such as:
+
+
+Parental Leave:
+
+Requires a written formal request and a birth certificate in compliance with the deadlines according to the Parental Leave Law.
+
+
+
+Maternity Leave:
+
+Before birth: A medical confirmation of pregnancy, including the expected date of delivery as per the Maternity Protection Law.
+After birth: A birth certificate must be provided.
+
+
+
+Employment Ban:
+
+A medical certificate from the pregnant woman indicating the employment ban according to the Maternity Protection Law is required.
+
+
+
+Gardening Leave:
+
+This must have been agreed upon in writing between the employer and the employee or instructed by the employer in case of termination.
+
+
+
+Long-term Sick Leave:
+
+It is not available for leave of absence management and must be managed by Payroll outside of Workday according to the Continued Pay law.
+
+
+
+Learn More: Absence - Applying for LOA",928,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.509Z,2025-10-08T09:37:07.504Z,27995,true,"Germany",false,100
+3,"Actually, child sickness leave","policy_query","The sick leave policy in Germany requires employees who are unable to work due to illness to inform their manager or supervisor immediately. A medical certificate (""Arbeitsunfähigkeitsbescheinigung"") from a doctor must generally be provided by the third calendar day of absence, unless otherwise specified by policy or employment contract. Some employers may require this certificate sooner. Employees should submit their sick note to HR or upload it through the designated Workday process if applicable, and the original medical certificate should be sent to their health insurance provider.
+Learn More: Absence - Applying for LOA",631,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.513Z,2025-10-08T09:37:17.579Z,38066,true,"Germany",false,100
+4,"Germany","country_mention","In Germany, employees are entitled to child sickness leave (Kinderkrankengeld) if their child falls ill and needs care. This entitlement typically allows parents to take time off work to care for their sick child upon submitting a medical certificate (Ärztliche Bescheinigung). The number of paid child sickness leave days per year may vary depending on factors such as the child's age, the number of children, and legal insurance specifics.
+Employers may require you to inform your supervisor as soon as possible, and you must provide the child's medical certificate promptly. Child sickness leave is usually processed separately from standard sick leave, and additional documentation may be necessary for payroll or health insurance purposes. For full details on your entitlements and the latest procedures, refer to the official leave of absence documentation.
+Learn More: Absence - Applying for LOA",902,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.516Z,2025-10-08T09:37:27.574Z,48058,true,"Germany",false,100
+5,"I want maternity leave","policy_query","The leave policy in Germany includes several types of leave such as:
+
+
+Parental Leave:
+
+Requires a written formal request and a birth certificate in compliance with the deadlines according to the Parental Leave Law.
+
+
+
+Maternity Leave:
+
+Before birth: A medical confirmation of pregnancy, including the expected date of delivery as per the Maternity Protection Law.
+After birth: A birth certificate must be provided.
+
+
+
+Employment Ban:
+
+A medical certificate from the pregnant woman indicating the employment ban according to the Maternity Protection Law is required.
+
+
+
+Gardening Leave:
+
+This must have been agreed upon in writing between the employer and the employee or instructed by the employer in case of termination.
+
+
+
+Long-term Sick Leave:
+
+It is not available for leave of absence management and must be managed by Payroll outside of Workday according to the Continued Pay law.
+
+
+
+Learn More: Absence - Applying for LOA",928,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.517Z,2025-10-08T09:37:37.701Z,58184,true,"Germany",false,100
+6,"Sorry, I meant paternity leave","policy_query","To apply for maternity leave in Germany, you should begin by submitting a medical certificate confirming your pregnancy to the People team. Once the medical certificate is provided, your manager will conduct a workplace risk assessment with you. Following this assessment, the People team will notify the labor inspectorate about your pregnancy.
+The maternity protection period will start 6 weeks before the expected birth date and will end 8 weeks after childbirth.
+Learn More: Maternity leave - Germany",504,"https://wd3-impl.workday.com/resmed_preview/email-universal/inst/25755$254/rel-task/2998$40834.htmld",2025-10-08T09:36:39.519Z,2025-10-08T09:37:48.435Z,68916,true,"Germany",false,100
+7,"How do I update my bank details?","general_query","In Germany, the documentation requirements for paternity leave include a written formal request along with the birth certificate in compliance with the deadlines established by the Parental Leave Law.
+Learn More: Absence - Applying for LOA.",240,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.521Z,2025-10-08T09:37:58.084Z,78563,true,"Germany",false,100
+8,"Also, what’s the process for submitting a sick note?","general_query","To update your bank details, you can manage your bank information through the Workday Payment Elections process. This includes the following steps:
+
+Log into Workday.
+Navigate to the Payment Elections section.
+Choose to Add Bank Account or Edit to make changes.
+
+For additional assistance, you may refer to the relevant documents.
+Learn More: Direct Deposit/Payment Election
+Learn More: Payroll FAQs - France
+Learn More: Payroll FAQs - Ireland",443,"https://wd3-impl.workday.com/resmed_preview/email-universal/inst/25755$40/rel-task/2998$40834.htmld ; https://wd3-impl.workday.com/resmed_preview/email-universal/inst/25755$615/rel-task/2998$40834.htmld ; https://wd3-impl.workday.com/resmed_preview/email-universal/inst/25755$480/rel-task/2998$40834.htmld",2025-10-08T09:36:39.523Z,2025-10-08T09:38:10.703Z,91180,true,"France",false,100
+9,"what’s the process for submitting it?","general_query","The process for submitting a sick note in Germany is as follows:
+
+If you are unable to work due to illness, you must inform your manager or supervisor immediately.
+A medical certificate (""Arbeitsunfähigkeitsbescheinigung"") from your doctor must typically be provided by the third calendar day of absence, unless otherwise required by policy or your employment contract. Some employers may require this certificate sooner.
+You should submit your sick note to HR or upload it through the designated Workday process, if applicable.
+The original medical certificate should be sent to your health insurance provider.
+
+Learn More: Absence - Applying for LOA",651,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.526Z,2025-10-08T09:38:21.403Z,101877,true,"Germany",false,100
+10,"좋은 아침이에요","general_query","The process for submitting a sick note in Germany is as follows:
+
+If you are unable to work due to illness, you must inform your manager or supervisor immediately.
+A medical certificate (""Arbeitsunfähigkeitsbescheinigung"") from your doctor must typically be provided by the third calendar day of absence, unless otherwise required by policy or your employment contract. Some employers may require this certificate sooner.
+You should submit your sick note to HR or upload it through the designated Workday process, if applicable.
+The original medical certificate should be sent to your health insurance provider.
+
+Learn More: Absence - Applying for LOA",651,"https://resmedglobal.sharepoint.com/sites/GlobalResources/Knowledge%20Base%20Documents/People%20Team%20SOPs/Absence%20SOPs/Absence%20-%20Applying%20for%20LOA.pdf",2025-10-08T09:36:39.529Z,2025-10-08T09:38:31.147Z,111618,true,"Germany",false,100

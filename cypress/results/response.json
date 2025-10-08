@@ -1,0 +1,136 @@
+{
+  "runAt": "2025-10-06T09:20:15.647Z",
+  "count": 13,
+  "items": [
+    {
+      "index": 1,
+      "query": "Question - Negative scenarios",
+      "bot_response": "Hi there! What can I help you with?",
+      "send_at": "2025-10-06T09:14:55.689Z",
+      "first_chunk_at": "2025-10-06T09:14:55.690Z",
+      "completed_at": "2025-10-06T09:14:59.866Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 4177
+    },
+    {
+      "index": 2,
+      "query": "What is the vacation policy in the US and Canada?",
+      "bot_response": "Apologies, but I wasn't able to locate the information requested. For further assistance, please create a case and our team will be happy to help you with your query.",
+      "send_at": "2025-10-06T09:14:55.694Z",
+      "first_chunk_at": "2025-10-06T09:14:55.695Z",
+      "completed_at": "2025-10-06T09:15:20.891Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 25197
+    },
+    {
+      "index": 3,
+      "query": "What is the sick leave policy?",
+      "bot_response": "In the United Kingdom, information on sick leave and related entitlements is outlined in the Sickness Absence Policy. Employees can find guidance on procedures, eligibility, pay entitlements, and reporting protocols within this document.\nLearn More: Sick leave - United Kingdom",
+      "send_at": "2025-10-06T09:14:55.700Z",
+      "first_chunk_at": "2025-10-06T09:14:55.700Z",
+      "completed_at": "2025-10-06T09:15:41.815Z",
+      "ms_to_first_chunk": 0,
+      "ms_total": 46115
+    },
+    {
+      "index": 4,
+      "query": "What is the maternity leave policy in Iceland?",
+      "bot_response": "Apologies, but I wasn't able to locate the information requested. For further assistance, please create a case and our team will be happy to help you with your question.",
+      "send_at": "2025-10-06T09:14:55.703Z",
+      "first_chunk_at": "2025-10-06T09:14:55.704Z",
+      "completed_at": "2025-10-06T09:16:08.239Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 72536
+    },
+    {
+      "index": 5,
+      "query": "What is the parental leave policy in ?",
+      "bot_response": "Apologies, but I wasn't able to locate the information requested. For further assistance, please create a case and our team will be happy to help you with your query.",
+      "send_at": "2025-10-06T09:14:55.706Z",
+      "first_chunk_at": "2025-10-06T09:14:55.706Z",
+      "completed_at": "2025-10-06T09:16:23.401Z",
+      "ms_to_first_chunk": 0,
+      "ms_total": 87695
+    },
+    {
+      "index": 6,
+      "query": "What is the holiday policy in $%@!",
+      "bot_response": "Apologies, but I wasn't able to locate the information requested. For further assistance, please create a case and our team will be happy to help you with your query.",
+      "send_at": "2025-10-06T09:14:55.708Z",
+      "first_chunk_at": "2025-10-06T09:14:55.709Z",
+      "completed_at": "2025-10-06T09:16:37.201Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 101493
+    },
+    {
+      "index": 7,
+      "query": "What is the paid leave policy in the United Kingdom for 2025?",
+      "bot_response": "Apologies, but I wasn't able to locate the information requested. For further assistance, please create a case and our team will be happy to help you with your question.",
+      "send_at": "2025-10-06T09:14:55.710Z",
+      "first_chunk_at": "2025-10-06T09:14:55.711Z",
+      "completed_at": "2025-10-06T09:17:05.240Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 129530
+    },
+    {
+      "index": 8,
+      "query": "How should a manager assess the risk to confidential information, intellectual property, or other strategic interests when an employee absconds in India?",
+      "bot_response": "Assessing the risk to confidential information, intellectual property, or other strategic interests when an employee absconds in India involves several considerations:\n\n\nIdentify Critical Assets: Determine which confidential and strategic information the absconding employee had access to, including proprietary data, customer information, and trade secrets.\n\n\nRisk Assessment: Evaluate the potential harm or risks associated with the loss of access to this information. Consider factors such as the employee's role, the information's sensitivity, and any ongoing projects.\n\n\nImmediate Actions: Take steps to mitigate risks, such as restricting access to sensitive systems, changing passwords, and revoking access credentials for the employee.\n\n\nCommunication with Stakeholders: Inform relevant stakeholders about the incident, especially if there is a risk that confidential information could be compromised.\n\n\nConsult the Absconding Policy: Review and follow the Absconding Policy to ensure compliance with procedures outlined for handling such situations effectively.\n\n\nFor further detailed guidance on the specific policies applicable to absconding cases in India, you can refer to the following document:\nLearn More: Absconding Policy - India",
+      "send_at": "2025-10-06T09:14:55.712Z",
+      "first_chunk_at": "2025-10-06T09:14:55.712Z",
+      "completed_at": "2025-10-06T09:17:43.122Z",
+      "ms_to_first_chunk": 0,
+      "ms_total": 167410
+    },
+    {
+      "index": 9,
+      "query": "What steps are involved in creating a job requisition in Workday?",
+      "bot_response": "To create a job requisition in Workday, follow these steps:\n\n\nInitiate the Request: Start by selecting the \"Request Job Requisition\" option within Workday.\n\n\nDetermine Employee Type: Identify the type of employee you are hiring:\n\nFor a contractor/contingent worker, follow the specific guidelines available.\nFor a permanent/regular employee, choose the corresponding link.\n\n\n\nUse Job Requisition vs. Change Job: Understand when to use a Job Requisition as opposed to a Change Job task. Refer to the resources for clarity:\n\nA guide that outlines the distinction.\nA step-by-step guide for both processes.\n\n\n\nSelect the Right Job Profile: Utilize the Job Profile Selector Tool to ensure that you're selecting the correct job profile for the position you are hiring.\n\n\nComplete the Job Requisition: Ensure you provide all necessary details accurately to complete the requisition form.\n\n\nYou can review more detailed information regarding the job requisition process in Workday through the following link:\nLearn More: Job Requisition",
+      "send_at": "2025-10-06T09:14:55.714Z",
+      "first_chunk_at": "2025-10-06T09:14:55.715Z",
+      "completed_at": "2025-10-06T09:18:10.716Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 195002
+    },
+    {
+      "index": 10,
+      "query": "What is the vacation policy in USA?",
+      "bot_response": "In the United States, the vacation policy includes the following key points:\n\n\nFlexible Time-Off (FTO): This is paid time-off that is not strictly defined in terms of the amount but is subject to manager approval. It allows employees additional paid time off after statutory vacation time has been utilized.\n\n\nPaid Time-Off (PTO) for Non-Exempt Employees: Employees accumulate PTO based on their length of service:\n\nLess than 1 year: 15 days (120 hours)\n1 to 4 years: 20 days (160 hours)\n5 to 9 years: 25 days (200 hours)\n10 or more years: 30 days (240 hours)\n\n\n\nEmployees must apply for leave through the Request Absence process.\nLearn More: Leave summary - United States.",
+      "send_at": "2025-10-06T09:14:55.717Z",
+      "first_chunk_at": "2025-10-06T09:14:55.717Z",
+      "completed_at": "2025-10-06T09:18:39.968Z",
+      "ms_to_first_chunk": 0,
+      "ms_total": 224251
+    },
+    {
+      "index": 11,
+      "query": "What is the sick leave policy in Asia?",
+      "bot_response": "The sick leave policy in Asia varies by country:\nJapan\n\nEmployees are entitled to five (5) days of paid sick leave per fiscal year (July 1st to June 30th).\nUnused sick leave cannot be carried over to the next fiscal year, nor is it compensated upon termination.\nFemale employees may be eligible for unpaid leave for menstrual difficulties.\n\nLearn More: Sick leave - Japan\nKorea\n\nEmployees are entitled to five (5) working days of sick leave per year if no hospitalization is necessary.\nIf hospitalization is required, employees can take twenty (20) working days of hospitalization leave, which includes the initial five days of sick leave.\nDocumentation from a certified medical practitioner is required upon return from sick or hospitalization leave.\n\nLearn More: Sick leave - Korea\nMalaysia\n\nSick leave entitlements are based on years of service:\n\nLess than two (2) years: Fourteen (14) days\nMore than two (2) but less than five (5) years: Eighteen (18) days\nMore than five (5) years: Twenty-two (22) days\n\n\nDocumentation from a registered medical practitioner is required.\n\nLearn More: Sick and Hospitalization leave - Malaysia\nSingapore\n\nEmployees can take up to 14 days of paid outpatient sick leave and 60 days of paid hospitalization leave per year after six months of employment.\nThe sick leave is accrued based on the length of service with specific entitlements for the initial months.\n\nLearn More: Sick leave - Singapore\nEach country has specific policies and entitlements according to local regulations. Please refer to the respective links for detailed information.",
+      "send_at": "2025-10-06T09:14:55.718Z",
+      "first_chunk_at": "2025-10-06T09:14:55.719Z",
+      "completed_at": "2025-10-06T09:19:13.973Z",
+      "ms_to_first_chunk": 1,
+      "ms_total": 258255
+    },
+    {
+      "index": 12,
+      "query": "How can an employee claim medical reimbursement of hospital costs if a close family member was hospitalized within the past 48 hours in India?",
+      "bot_response": "To claim medical reimbursement for hospital costs if a close family member was hospitalized, the process generally involves the following steps based on the employee policies:\n\n\nHospital Admission Requirement: Ensure that the family member was hospitalized for a minimum of 24 hours to be eligible for reimbursement.\n\n\nEvidence Submission: You must provide satisfactory evidence of the injury and the duration of the hospital stay to support your claim.\n\n\nInforming HR: For any additions to family details (like a spouse or children) during the year, it's your responsibility to inform the HR department timely for inclusion.\n\n\nReimbursement Cap: The maximum limit for the entire family is INR 3,00,000 per year according to the Mediclaim policy.\n\n\nFor complete terms and conditions regarding the Mediclaim policy, you should contact HR for further assistance.\nLearn More: India Employee Handbook",
+      "send_at": "2025-10-06T09:14:55.721Z",
+      "first_chunk_at": "2025-10-06T09:14:55.721Z",
+      "completed_at": "2025-10-06T09:19:44.688Z",
+      "ms_to_first_chunk": 0,
+      "ms_total": 288967
+    },
+    {
+      "index": 13,
+      "query": "Tell me everything about the holiday policy in Australia",
+      "bot_response": "In Australia, the holiday policy includes various types of leave entitlements:\n\n\nAnnual Leave:\n\nFull-time employees are entitled to 20 days of annual leave per year, as per the Fair Work Act 2009.\nPart-time employees accrue leave on a pro-rata basis according to their ordinary hours of work.\n\n\n\nApplication Process:\n\nEmployees must apply for annual leave through the online system. If the online system is unavailable, a Leave Application form should be used.\nAdequate notice is required: one week for leave less than one week, two weeks for leave between one and two weeks, and one month for leave of two weeks or more.\n\n\n\nLeave Approval:\n\nResMed may decline leave requests based on operational requirements, so it's essential to discuss any concerns with your People leader.\n\n\n\nFor further details on leave entitlements in Australia, you can refer to the relevant policies:\nLearn More: Annual Leave Policy - Australia\nLearn More: Purchased Leave Policy - Australia\nLearn More: Leave Summary - Australia",
+      "send_at": "2025-10-06T09:14:55.723Z",
+      "first_chunk_at": "2025-10-06T09:14:55.723Z",
+      "completed_at": "2025-10-06T09:20:14.621Z",
+      "ms_to_first_chunk": 0,
+      "ms_total": 318898
+    }
+  ]
+}
