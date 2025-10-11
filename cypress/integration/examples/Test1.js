@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 
 describe("Chatbot Quality Automation", () => {
-  it("Dawn - Enhanced Quality Validation", () => {
+  it("People Coach AI - Quality Validation", () => {
     const BOT_SELECTOR =
       ".btc_chat_card_bot_span_msg, .chat-messages .assistant, .chat-messages .bot";
 
@@ -23,16 +23,24 @@ describe("Chatbot Quality Automation", () => {
       }
     });
 
-    cy.log(" Login Successful");
+    cy.log("Login Successful");
 
     const testName = EXCEL_FILE.split("/").pop().replace(".xlsx", "").replace(/[^a-zA-Z0-9_-]/g, "_");
     const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, -5);
     const resultDir = `cypress/results/${testName}_${timestamp}`;
 
-    cy.task("readExcel", {
-      filePath: EXCEL_FILE,
-      sheetName: SHEET_NAME,
-    }).then((rows) => {
+    // Extended conversation context
+    const conversationContext = {
+      lastCountry: null,
+      previousResponse: null,
+      previousResponseLength: 0,
+      lastTopic: null,
+      lastRole: null,
+      lastFormatRequest: null,
+      lastSummarizeRequest: null,
+    };
+
+    cy.task("readExcel", { filePath: EXCEL_FILE, sheetName: SHEET_NAME }).then((rows) => {
       const queries = rows
         .map((r) =>
           Array.isArray(r)
@@ -45,101 +53,107 @@ describe("Chatbot Quality Automation", () => {
         .filter((q) => q.length > 0);
 
       const timings = [];
-      const conversationContext = {
-        lastCountry: null,
-        lastTopic: null,
-        previousResponse: null,
-        previousResponseLength: 0,
-      };
+
+      // Helper: wait for stability of a given bot element index
+      function waitForStableBotMessage(index, attempt = 0, lastLength = 0, stableChecks = 0) {
+        const maxAttempts = 40;
+        if (attempt >= maxAttempts) {
+          // return the current text even if not fully stable
+          return cy.get(BOT_SELECTOR).eq(index).invoke("text");
+        }
+        return cy.get(BOT_SELECTOR)
+          .eq(index)
+          .invoke("text")
+          .then((text) => {
+            const currentLength = text.trim().length;
+            if (currentLength === lastLength && currentLength > 0) {
+              stableChecks++;
+              if (stableChecks >= 3) {
+                return text;
+              }
+            } else {
+              stableChecks = 0;
+              lastLength = currentLength;
+            }
+            return cy.wait(500).then(() => waitForStableBotMessage(index, attempt + 1, lastLength, stableChecks));
+          });
+      }
 
       cy.wrap(queries).each((query, i) => {
-        cy.log(` Query #${i + 1}: ${query}`);
+        cy.log(`Query #${i + 1}: ${query}`);
 
         const queryType = detectQueryType(query);
-        cy.log(` Query Type: ${queryType}`);
+        cy.log(`Query Type: ${queryType}`);
 
-        cy.get("textarea#myTextArea", { timeout: 60000 })
-          .should("be.visible")
-          .should("not.be.disabled")
-          .clear({ force: true })
-          .type(query, { delay: 50, force: true })
-          .should("have.value", query);
+        // STEP A: capture number of bot messages currently present
+        cy.get("body").then(() => {
+          cy.get(BOT_SELECTOR).its("length").then((initialCount) => {
+            // type the query
+            cy.get("textarea#myTextArea", { timeout: 9200000 })
+              .should("be.visible")
+              .should("not.be.disabled")
+              .clear({ force: true })
+              .type(query, { delay: 50, force: true })
+              .should("have.value", query);
 
-        const sendAt = Date.now();
-        const sendAtISO = new Date(sendAt).toISOString();
+            // click send and record send time
+            const sendAt = Date.now();
+            const sendAtISO = new Date(sendAt).toISOString();
+            cy.get(".chatbox_btn").click({ force: true });
+            cy.log("Query sent, waiting for response...");
 
-        cy.get(".chatbox_btn").click({ force: true });
-        cy.log(" Query sent, waiting for response...");
+            // Wait for new bot message(s) to appear
+            cy.get(BOT_SELECTOR, { timeout: 60000 }).should("have.length.greaterThan", initialCount);
 
-        let lastLength = 0;
-        let stableChecks = 0;
-        const maxChecks = 40;
+            // Wait until the specific new message at index `initialCount` is stable
+            waitForStableBotMessage(initialCount).then(() => {
+              // Now we can safely take that specific element's content & html
+              cy.get(BOT_SELECTOR).eq(initialCount).then(($el) => {
+                const $clone = $el.clone();
+                $clone.find('[class*="thumbs"], [class*="feedback"], [class*="helpful"], button, .btn').remove();
+                const botResp = $clone.text().trim();
 
-        const checkStability = (checkNum) => {
-          if (checkNum >= maxChecks) return;
-          cy.get(BOT_SELECTOR)
-            .last()
-            .invoke("text")
-            .then((text) => {
-              const currentLength = text.trim().length;
-              if (currentLength === lastLength && currentLength > 0) {
-                stableChecks++;
-                if (stableChecks >= 3) return;
-              } else {
-                stableChecks = 0;
-                lastLength = currentLength;
-              }
-              cy.wait(500);
-              checkStability(checkNum + 1);
+                // Extract citation links from the original element's HTML
+                const htmlContent = $el.html();
+                const citationLinks = extractLinks(htmlContent);
+
+                const completedAt = Date.now();
+                const completedAtISO = new Date(completedAt).toISOString();
+                const totalMs = completedAt - sendAt;
+
+                const qualityResults = performQualityChecks(query, botResp, conversationContext, queryType);
+                updateContext(conversationContext, query, botResp, queryType);
+
+                timings.push({
+                  index: i + 1,
+                  query,
+                  query_type: queryType,
+                  bot_response: botResp,
+                  response_length: botResp.length,
+                  citations: citationLinks.join(" ; "),
+                  send_at: sendAtISO,
+                  completed_at: completedAtISO,
+                  ms_total: totalMs,
+                  has_country_context: qualityResults.hasCountryContext,
+                  detected_country: qualityResults.detectedCountry,
+                  has_fallback: qualityResults.hasFallback,
+                  quality_score: qualityResults.score,
+                  notes: qualityResults.notes.join(" | "),
+                });
+
+                cy.log(`#${i + 1}: Response saved (${botResp.length} chars, ${citationLinks.length} links)`);
+              });
             });
-        };
-        checkStability(0);
-
-        cy.get(BOT_SELECTOR)
-          .last()
-          .then(($el) => {
-            const $clone = $el.clone();
-            $clone.find('[class*="thumbs"], [class*="feedback"], [class*="helpful"], button, .btn').remove();
-            const botResp = $clone.text().trim();
-
-            // Extract citation links
-            const htmlContent = $el.html();
-            const citationLinks = extractLinks(htmlContent);
-
-            const completedAt = Date.now();
-            const completedAtISO = new Date(completedAt).toISOString();
-            const totalMs = completedAt - sendAt;
-
-            const qualityResults = performQualityChecks(query, botResp, conversationContext, queryType);
-            updateContext(conversationContext, query, botResp);
-
-            timings.push({
-              index: i + 1,
-              query,
-              query_type: queryType,
-              bot_response: botResp,
-              response_length: botResp.length,
-              citations: citationLinks.join(" ; "),
-              send_at: sendAtISO,
-              completed_at: completedAtISO,
-              ms_total: totalMs,
-              has_country_context: qualityResults.hasCountryContext,
-              detected_country: qualityResults.detectedCountry,
-              has_fallback: qualityResults.hasFallback,
-              quality_score: qualityResults.score,
-            });
-
-            cy.log(` #${i + 1}: Response saved (${botResp.length} chars, ${citationLinks.length} links)`);
           });
+        });
 
         cy.wait(1000);
       })
       .then(() => {
         cy.then(() => {
-          // Only generate CSV now
           const toCsv = (rows) => {
             const header =
-              "index,query,query_type,bot_response,response_length,citations,send_at,completed_at,ms_total,has_country_context,detected_country,has_fallback,quality_score\n";
+              "index,query,query_type,bot_response,response_length,citations,send_at,completed_at,ms_total,has_country_context,detected_country,has_fallback,quality_score,notes\n";
             const lines = rows
               .map(
                 (r) =>
@@ -147,7 +161,7 @@ describe("Chatbot Quality Automation", () => {
                     r.response_length
                   },"${escapeCSV(r.citations)}",${r.send_at},${r.completed_at},${r.ms_total},${
                     r.has_country_context
-                  },"${r.detected_country || ""}",${r.has_fallback},${r.quality_score}`
+                  },"${r.detected_country || ""}",${r.has_fallback},${r.quality_score},"${escapeCSV(r.notes)}"`
               )
               .join("\n");
             return header + lines;
@@ -155,12 +169,10 @@ describe("Chatbot Quality Automation", () => {
 
           cy.writeFile(`${resultDir}/results.csv`, toCsv(timings));
 
-          const avgQuality = (
-            timings.reduce((sum, t) => sum + t.quality_score, 0) / timings.length
-          ).toFixed(2);
+          const avgQuality = (timings.reduce((sum, t) => sum + t.quality_score, 0) / timings.length).toFixed(2);
 
-          cy.log(` Saved ${timings.length} responses to ${resultDir}/results.csv`);
-          cy.log(` Average Quality: ${avgQuality}/100`);
+          cy.log(`Saved ${timings.length} responses to ${resultDir}/results.csv`);
+          cy.log(`Average Quality: ${avgQuality}/100`);
         });
       });
     });
@@ -179,8 +191,9 @@ describe("Chatbot Quality Automation", () => {
       if (/\b(summarize|summary|brief)\b/.test(q)) return "summarize_request";
       if (/\b(rephrase|reword|rewrite)\b/.test(q)) return "rephrase_request";
       if (/\b(format|bullet|table|list)\b/.test(q)) return "format_request";
-      if (/\b(canada|germany|france|uk|usa|australia|india|singapore|malaysia)\b/i.test(q)) return "country_mention";
+      if (/\b(canada|germany|france|uk|usa|australia|india|singapore|malaysia|south africa)\b/i.test(q)) return "country_mention";
       if (/\b(leave|policy|wage|benefits|labor)\b/.test(q)) return "policy_query";
+      if (/\b(qa|manager|employee|contract worker)\b/i.test(q)) return "role_mention";
       return "general_query";
     }
 
@@ -193,27 +206,73 @@ describe("Chatbot Quality Automation", () => {
         notes: [],
       };
 
-      if (/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|United Kingdom|Malaysia)\b/i.test(response)) {
+      // Detect country context
+      const countryRegex = /\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|Malaysia|South Africa)\b/i;
+      const countryMatch = response.match(countryRegex);
+      if (countryMatch) {
         results.hasCountryContext = true;
-        results.detectedCountry = RegExp.$1;
+        results.detectedCountry = countryMatch[0];
       }
-      if (/apologies.*wasn't able to locate|create a case/i.test(response)) results.hasFallback = true;
 
+      // Detect fallback
+      const fallbackRegex = /apologies.*wasn't able to locate|create a case/i;
+      results.hasFallback = fallbackRegex.test(response);
+
+      // Adjust score only for inappropriate fallbacks
+      if (results.hasFallback) {
+        const shouldHaveAnswered =
+          (queryType !== "general_query" && queryType !== "greeting") &&
+          context.previousResponse;
+        if (shouldHaveAnswered) {
+          results.score -= 30;
+          results.notes.push("Fallback returned when answer should have been provided");
+        } else {
+          results.notes.push("Fallback returned appropriately");
+        }
+      }
+
+      // Country mismatch check for follow-ups
       if (queryType === "country_mention" && context.lastCountry) {
-        const newCountry = query.match(/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|Malaysia)\b/i);
+        const newCountry = query.match(countryRegex);
         if (newCountry && newCountry[0].toLowerCase() !== context.lastCountry.toLowerCase()) {
           if (!results.detectedCountry || results.detectedCountry.toLowerCase() !== newCountry[0].toLowerCase()) {
             results.score -= 20;
+            results.notes.push("Response country does not match query");
           }
+        }
+      }
+
+      // Summarize/rephrase validation
+      if (/summarize|rephrase/i.test(query)) {
+        if (!context.previousResponse) {
+          results.score -= 20;
+          results.notes.push("Summarize/rephrase requested but no previous response exists");
+        } else if (!results.hasCountryContext && context.lastCountry) {
+          results.score -= 20;
+          results.notes.push("Summarize/rephrase response lost country context");
+        }
+      }
+
+      // Format request validation
+      if (/format|bullet|table|list/i.test(query)) {
+        if (!context.previousResponse) {
+          results.score -= 20;
+          results.notes.push("Format requested but no previous response exists");
         }
       }
 
       return results;
     }
 
-    function updateContext(context, query, response) {
-      const countryMatch = query.match(/\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|United Kingdom)\b/i);
+    function updateContext(context, query, response, queryType) {
+      const countryRegex = /\b(Canada|Germany|France|Australia|UK|USA|India|Singapore|Netherlands|Malaysia|South Africa)\b/i;
+      const countryMatch = query.match(countryRegex);
       if (countryMatch) context.lastCountry = countryMatch[0];
+
+      if (queryType === "role_mention") context.lastRole = query;
+      if (queryType === "format_request") context.lastFormatRequest = query;
+      if (queryType === "summarize_request" || queryType === "rephrase_request") context.lastSummarizeRequest = query;
+
       context.previousResponse = response;
       context.previousResponseLength = response.length;
     }
